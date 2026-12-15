@@ -151,6 +151,10 @@ KitX-Docs ── pandecta/（新文档根）
 
 补充：
 
-- 最终验收：10 个仓库均在 `dev=main`；9 个仓库的 HEAD == `origin/dev=main`；`KitX-Docs` 本地领先 2 个归档/初始化提交。除根仓因并行同步显示 2 个 submodule pointer modified 外，所有工作树干净。
+- 最终验收：10 个仓库均在 `dev=main`；9 个仓库的 HEAD == `origin/dev=main`；`KitX-Docs` 本地领先 origin（归档/初始化提交 + 本文件提交）。除根仓因并行同步显示 2 个 submodule pointer modified 外，所有工作树干净。
 - 根仓 gitlink 落后：Website 记录的 `0615941` 对当前 `6093141`；Docs 记录的 `bde9ffe` 对当前 `6c6be6b`（归档前最新已是 `d83a6b0`）。未擅自提交根仓指针更新。
 - 过程问题：根仓 fetch 首次报子模块 `not our ref`、Dashboard fetch 首次 120s 超时、Website fetch 首次 `early EOF`，重试均成功；Website 的 `server` remote（`git.catrol.cn`）两次均 DNS 解析失败，无法确认其远端最新，`server/*` refs 为旧缓存。
+
+## 8. 设计讨论
+
+- [KitX 设计讨论 01：能力、插件与工作流](capability-and-workflow.md)（2026-12-15）
