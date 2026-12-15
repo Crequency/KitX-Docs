@@ -158,3 +158,4 @@ KitX-Docs ── pandecta/（新文档根）
 ## 8. 设计讨论
 
 - [KitX 设计讨论 01：能力、插件与工作流](capability-and-workflow.md)（2026-12-15）
+- [KitX 设计讨论 02：KitX Network](network.md)（2026-12-15）
