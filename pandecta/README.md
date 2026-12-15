@@ -42,7 +42,7 @@ KitX-Docs ── pandecta/（新文档根）
 
 - **插件模型**：`IIdentityInterface`（MEF `[InheritedExport]`）返回 `GetPluginInfo()` / `GetController()` / `GetMarketPluginContract()`；`IController` 提供 `Start/Pause/End/Execute(Command)/SetSendCommandAction/SetWorkingDetail`。Dashboard 通过 `--load "<dll>" --connect ws://127.0.0.1:<port>/<connectionId>/` 启动 Loader；Loader 用 MEF `DirectoryCatalog` 载入插件，`RegisterPlugin` 后 `Start()`。消息为 JSON `Request`/`Command` 两级信封；响应用 `Tags["RequestId"]` 关联，触发器用 `TriggerFired` + `Tags["TriggerName"]`（纯信号）。
 - **工作流 / V6**：根仓 `KitX Workflow` 以不可变 Workflow IR（`IrVersion` v6）为唯一真相；`ILens<TView,TDelta>` 的 `KsTextLens` / `BpGraphLens` 做双向投影（`BpGraphLens.Diff`、`SyncService.ApplyBpEdits` 等仍属延期的 P2）；`IExecutionBackend` 默认 `StructuredRoslynBackend`（IR → 结构化 C# → 可回收 ALC）；`BuiltinFunctionRegistry` 内置约 37 个函数，`AddBuiltinFunction<T>` 与 `IExecutionGlobalsFactory` 为扩展口；`ToolKit` 在其上加 DataStore、PanelRuntime、触发源（Manual/PluginEvent/UIEvent 骨架/WorkflowCompletion/Timer）、ToolkitInstanceManager 与 ToolkitStore（`Data/Toolkits/{id}/workflows/*.kcs`）。
-- **网络与设备**：Core 的 `DevicesDiscoveryServer`（UDP 23404/24040）、`DevicesServer`（HTTP）、`DeviceConnectionClient` 构成跨设备链路；`PluginsServer`（Fleck WebSocket）负责插件会话。Standard 提供 `INetworkService`、`IDeviceConnectionClient`（临时密码换钥）与 Security 模型。Mobile 自行实现 UDP 组播发现（每秒向 224.0.0.0:23404 发送，监听 24040，TTL 7 秒），并复用 `kitx_shared_dart` 3.24.10+6829-patch-1 的共享类型（built_value、PascalCase wireName、ISO8601）。
+- **网络与设备**：Core 的 `DevicesDiscoveryServer`（UDP 23404/24040）、`DevicesServer`（HTTP）、`DeviceConnectionClient` 构成跨设备链路；`PluginsServer`（Fleck WebSocket）负责插件会话。Standard 提供 `INetworkService`、`IDeviceConnectionClient`（临时密码换钥）与 Security 模型。Mobile 自行实现 UDP 组播发现（本地绑定 23404，组播发往 224.0.0.0:24040，1 秒一次，TTL 7 秒），并复用 `kitx_shared_dart` 3.24.10+6829-patch-1 的共享类型（built_value、PascalCase wireName、ISO8601）。
 - **脚本层**：Kscript 的 Parser/Compiler/VM/编辑器已于 2026-08-05 归档并删除，仅留 `Kscript.Runtime`（net10.0，沿用旧命名空间）；文本能力并入 WorkflowV6 的 `KsTextLens`。
 - **文件格式**：`KitX.FileFormats.CSharp` 负责 `.kxp` 编解码（16 字节 ASCII 头、16 字节 MD5、UTF-8 的 Loader/Plugin 结构、文件表、内容）；`KCS`（工作流信封，v2）在 Core.Contract 中，不在 FileFormats。
 
@@ -80,7 +80,7 @@ KitX-Docs ── pandecta/（新文档根）
 ### KitX-Mobile
 
 - Flutter 3.47.7 / Dart 3.13.5、GetX；两个包：`kitx_mobile`（应用）+ `kitx_mobile_internal_plugins`（内部插件库），89 个 Dart 文件、约 6000 行；版本 `24.10.286+11518`。
-- 服务：`Service<T>` + `ServiceStatus` 统一生命周期；四个服务 `DevicesDiscoveryService`（UDP 组播 224.0.0.0:23404，每秒广播；监听 24040；TTL 7 秒剔除）、`DeviceService`、`NotificationService`、`PluginsService`。共享类型来自 pub.dev 的 `kitx_shared_dart 3.24.10+6829-patch-1`（源自 Standard 的 KitX.Shared.Dart，built_value / PascalCase）。
+- 服务：`Service<T>` + `ServiceStatus` 统一生命周期；四个服务 `DevicesDiscoveryService`（本地绑定 23404，组播发往 224.0.0.0:24040，1 秒一次；TTL 7 秒剔除）、`DeviceService`、`NotificationService`、`PluginsService`。共享类型来自 pub.dev 的 `kitx_shared_dart 3.24.10+6829-patch-1`（源自 Standard 的 KitX.Shared.Dart，built_value / PascalCase）。
 - 内部插件：`InternalPlugin`（name/version/author/description/executeInterval/isEnabled + authorize/initialize/execute/dispose/getSettings）。4 个插件中 3 个（Native Async、Notification Service Provider、Sensors Data Provider）只有元数据与设置页、没有 `execute()`；仅 `TestPlugin` 有真实实现。原生桥仅一条 MethodChannel `com.crequency.kitx.mobile/channel`（getMAC / toastText）。
 - 现状：2026-10-14 最新（迁移 Flutter 3.47.7、自研聊天组件等）；未完成：`AccountPage` 仍为 `Developing ...`；`DeviceChatPage` 只把消息加进本地 list、没有任何发送通道；iOS AppDelegate 是模板、NotificationService 有 iOS TODO。CI `build_apk.yml` 只在 `main` 与 `v*` tag 触发（事实开发线 dev=main 不触发）；版本脚本 `major_version = "24.10"` 硬编码两年未变。
 
