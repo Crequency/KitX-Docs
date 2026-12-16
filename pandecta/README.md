@@ -163,3 +163,4 @@ KitX-Docs ── pandecta/（新文档根）
 - [KitX 设计讨论 04：客户端形态、插件包格式与基础设施](04-clients-packages-infrastructure.md)（2026-12-17 整理）
 - [KitX 设计讨论 05：产品定位、AI 角色、组织与生态治理](05-product-positioning-governance.md)（2026-12-17 整理）
 - [KitX 设计讨论 06：AI 原生运行时](06-ai-native-runtime.md)（2026-12-17 整理）
+- [KitX 宏观架构图（2026-12-17 设计快照）](architecture/kitx-macro-architecture.md)

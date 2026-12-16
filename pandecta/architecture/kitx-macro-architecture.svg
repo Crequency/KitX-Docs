@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1310" viewBox="0 0 1920 1310" role="img" aria-labelledby="title desc">
+<title id="title">KitX 宏观架构 · 2026-12-17 设计快照</title>
+<desc id="desc">KitX 目标架构宏观总览：应用面、Node、数据面、控制面与横切契约。</desc>
+<defs>
+  <style>
+    text { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; }
+  </style>
+  <marker id="arrowSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#64748B"/></marker>
+  <marker id="arrowOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#D97706"/></marker>
+  <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2563EB"/></marker>
+</defs>
+<rect x="0" y="0" width="1920" height="1310" rx="0" fill="#F8FAFC" stroke="#F8FAFC" stroke-width="0"/>
+<text x="48" y="72" font-size="42" font-weight="800" fill="#0F172A" text-anchor="start">KitX 宏观架构</text>
+<text x="48" y="106" font-size="18" font-weight="400" fill="#475569" text-anchor="start">设计快照 · 2026-12-17 · 目标设计（讨论稿，非当前实现）</text>
+<path d="M 1434 58 L 1482 58" fill="none" stroke="#2563EB" stroke-width="3" marker-end="url(#arrowBlue)"/>
+<text x="1492" y="63" font-size="14" font-weight="400" fill="#475569" text-anchor="start">调用 / 数据流</text>
+<path d="M 1690 58 L 1738 58" fill="none" stroke="#D97706" stroke-width="2.4" stroke-dasharray="7 5" marker-end="url(#arrowOrange)"/>
+<text x="1748" y="63" font-size="14" font-weight="400" fill="#475569" text-anchor="start">控制 / 信任 / 签发</text>
+<text x="1872" y="105" font-size="13.5" font-weight="400" fill="#64748B" text-anchor="end">KitX Project · Crequency</text>
+<rect x="40" y="132" width="1840" height="145" rx="18" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.8"/>
+<text x="62" y="160" font-size="18" font-weight="700" fill="#1D4ED8" text-anchor="start">应用面 · Clients / Contact Surfaces</text>
+<text x="1858" y="160" font-size="13" font-weight="400" fill="#64748B" text-anchor="end">只做交互与呈现；业务逻辑与权限在 Node（前后端分离）</text>
+<rect x="60" y="176" width="300" height="82" rx="10" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.4"/>
+<text x="74" y="205" font-size="18" font-weight="700" fill="#1E3A8A" text-anchor="start">KitX Console · 桌面</text>
+<text x="74" y="227" font-size="13" font-weight="400" fill="#475569" text-anchor="start">Windows / macOS / Linux · 同一桌面端</text>
+<text x="74" y="246" font-size="13" font-weight="400" fill="#475569" text-anchor="start">一套 UI 代码 · 系统适配层</text>
+<rect x="372" y="176" width="250" height="82" rx="10" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.4"/>
+<text x="386" y="205" font-size="18" font-weight="700" fill="#1E3A8A" text-anchor="start">Mobile Console</text>
+<text x="386" y="227" font-size="13" font-weight="400" fill="#475569" text-anchor="start">独立实现 · 同时是 Node</text>
+<text x="386" y="246" font-size="13" font-weight="400" fill="#475569" text-anchor="start">相机 / 传感器 / 文件系统</text>
+<rect x="634" y="176" width="260" height="82" rx="10" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.4"/>
+<text x="648" y="205" font-size="18" font-weight="700" fill="#1E3A8A" text-anchor="start">KitX Harness</text>
+<text x="648" y="227" font-size="13" font-weight="400" fill="#475569" text-anchor="start">AI 原生工作台 · 客户端</text>
+<text x="648" y="246" font-size="13" font-weight="400" fill="#475569" text-anchor="start">基于 KitX Network 能力</text>
+<rect x="906" y="176" width="180" height="82" rx="10" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.4"/>
+<text x="920" y="205" font-size="18" font-weight="700" fill="#1E3A8A" text-anchor="start">CLI</text>
+<text x="920" y="227" font-size="13" font-weight="400" fill="#475569" text-anchor="start">开发者 / 自动化</text>
+<text x="920" y="246" font-size="13" font-weight="400" fill="#475569" text-anchor="start">kitx 命令</text>
+<rect x="1098" y="176" width="300" height="82" rx="10" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.4"/>
+<text x="1112" y="205" font-size="18" font-weight="700" fill="#1E3A8A" text-anchor="start">Website 门户</text>
+<text x="1112" y="227" font-size="13" font-weight="400" fill="#475569" text-anchor="start">官网 · 下载 · 文档</text>
+<text x="1112" y="246" font-size="13" font-weight="400" fill="#475569" text-anchor="start">账户 · 市场入口（非运行时）</text>
+<rect x="1410" y="176" width="410" height="82" rx="10" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.4"/>
+<text x="1424" y="205" font-size="18" font-weight="700" fill="#1E3A8A" text-anchor="start">OS 原生入口</text>
+<text x="1424" y="227" font-size="13" font-weight="400" fill="#475569" text-anchor="start">托盘 · 热键 · 右键 · 通知 · 深链</text>
+<text x="1424" y="246" font-size="13" font-weight="400" fill="#475569" text-anchor="start">kitx-fs 虚拟磁盘挂载</text>
+<path d="M 960 278 L 960 312" fill="none" stroke="#64748B" stroke-width="2.2" marker-end="url(#arrowSlate)"/>
+<text x="980" y="301" font-size="13" font-weight="400" fill="#475569" text-anchor="start">KitX Session · 本地 API / 远程会话</text>
+<rect x="40" y="314" width="1840" height="588" rx="18" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.8"/>
+<text x="62" y="344" font-size="20" font-weight="700" fill="#065F46" text-anchor="start">KitX Node（每设备：桌面 / 无头服务器 / Mobile）</text>
+<text x="1858" y="344" font-size="13" font-weight="400" fill="#64748B" text-anchor="end">所有能力调用都经过 Capability Router + Permission Engine</text>
+<rect x="60" y="358" width="320" height="522" rx="12" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.5"/>
+<text x="76" y="386" font-size="17" font-weight="700" fill="#065F46" text-anchor="start">身份 · 发现 · 会话</text>
+<text x="76" y="418" font-size="11" font-weight="700" fill="#10B981" text-anchor="start" letter-spacing="1.4">IDENTITY</text>
+<text x="76" y="444" font-size="13.2" font-weight="400" fill="#334155" text-anchor="start">NodeId = Ed25519 公钥指纹</text>
+<text x="76" y="466" font-size="13.2" font-weight="400" fill="#334155" text-anchor="start">DeviceCertificate（账户签发）</text>
+<text x="76" y="488" font-size="13.2" font-weight="400" fill="#334155" text-anchor="start">DeviceName / IP / MAC 仅元数据</text>
+<text x="76" y="510" font-size="13.2" font-weight="400" fill="#334155" text-anchor="start">Grant / Role · 转授权默认关</text>
+<path d="M 76 528 L 364 528" fill="none" stroke="#D1FAE5" stroke-width="1.2"/>
+<text x="76" y="552" font-size="11" font-weight="700" fill="#10B981" text-anchor="start" letter-spacing="1.4">DISCOVERY</text>
+<text x="76" y="578" font-size="13.2" font-weight="400" fill="#334155" text-anchor="start">签名 UDP Announce = 线索</text>
+<text x="76" y="600" font-size="13.2" font-weight="400" fill="#334155" text-anchor="start">证书 + 握手验证，非 MAC 身份</text>
+<path d="M 76 618 L 364 618" fill="none" stroke="#D1FAE5" stroke-width="1.2"/>
+<text x="76" y="642" font-size="11" font-weight="700" fill="#10B981" text-anchor="start" letter-spacing="1.4">KITX SESSION</text>
+<text x="76" y="668" font-size="13.2" font-weight="400" fill="#334155" text-anchor="start">TLS 1.3 mTLS 或 Noise</text>
+<text x="76" y="690" font-size="13.2" font-weight="400" fill="#334155" text-anchor="start">X25519 ECDHE → HKDF → AEAD</text>
+<text x="76" y="712" font-size="13.2" font-weight="400" fill="#334155" text-anchor="start">前向保密 · 防重放 · rekey</text>
+<text x="76" y="734" font-size="13.2" font-weight="400" fill="#334155" text-anchor="start">节点间加密直连</text>
+<path d="M 76 746 L 364 746" fill="none" stroke="#D1FAE5" stroke-width="1.2"/>
+<text x="76" y="770" font-size="11" font-weight="700" fill="#10B981" text-anchor="start" letter-spacing="1.4">PLANE</text>
+<text x="76" y="796" font-size="13.2" font-weight="400" fill="#334155" text-anchor="start">发现提示 + 拓扑求解</text>
+<text x="76" y="818" font-size="13.2" font-weight="400" fill="#334155" text-anchor="start">账户服务不在数据路径上</text>
+<text x="76" y="840" font-size="12.5" font-weight="400" fill="#64748B" text-anchor="start">（AI Gateway 见右列）</text>
+<rect x="400" y="358" width="500" height="264" rx="12" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.5"/>
+<text x="416" y="386" font-size="17" font-weight="700" fill="#065F46" text-anchor="start">Agent Runtime（Node 内建）</text>
+<text x="416" y="416" font-size="13.8" font-weight="400" fill="#334155" text-anchor="start">Model Client → AI Gateway（云 / 本地 / 可插拔）</text>
+<text x="416" y="440" font-size="13.8" font-weight="400" fill="#334155" text-anchor="start">Tool Bridge → Capability Router</text>
+<text x="416" y="464" font-size="13.8" font-weight="400" fill="#334155" text-anchor="start">AutonomyLevel：Forbidden / Ask / ModelDecides</text>
+<text x="416" y="488" font-size="13.8" font-weight="400" fill="#334155" text-anchor="start">Context &amp; Memory → Node 数据目录</text>
+<text x="416" y="512" font-size="13.8" font-weight="400" fill="#334155" text-anchor="start">Trace → 可复用 Workflow 草稿</text>
+<text x="416" y="536" font-size="13.8" font-weight="400" fill="#334155" text-anchor="start">（提议）Agent 经 kitx.agent.* 能力对外</text>
+<text x="416" y="590" font-size="12.5" font-weight="400" fill="#64748B" text-anchor="start">默认 Ask；每次调用受权限约束；自动决定留审计</text>
+<rect x="400" y="634" width="500" height="130" rx="12" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.5"/>
+<text x="416" y="660" font-size="17" font-weight="700" fill="#065F46" text-anchor="start">Workflow Engine</text>
+<text x="416" y="688" font-size="13.3" font-weight="400" fill="#334155" text-anchor="start">Workflow IR（唯一真相） · Blueprint Lens</text>
+<text x="416" y="710" font-size="13.3" font-weight="400" fill="#334155" text-anchor="start">类型化数据流 · 控制节点 · 触发器</text>
+<text x="416" y="732" font-size="13.3" font-weight="400" fill="#334155" text-anchor="start">手动 / 热键 / 定时 / 事件</text>
+<rect x="400" y="776" width="500" height="104" rx="12" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.5"/>
+<text x="416" y="802" font-size="17" font-weight="700" fill="#065F46" text-anchor="start">Permission Engine</text>
+<text x="416" y="828" font-size="13.3" font-weight="400" fill="#334155" text-anchor="start">Grant / Role：能力级 + 资源级</text>
+<text x="416" y="850" font-size="13.3" font-weight="400" fill="#334155" text-anchor="start">每跳检查 · 衰减委托 · 审计</text>
+<rect x="920" y="358" width="490" height="226" rx="12" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.5"/>
+<text x="936" y="386" font-size="17" font-weight="700" fill="#065F46" text-anchor="start">Capability Router · Capability Index</text>
+<text x="936" y="414" font-size="13.3" font-weight="400" fill="#334155" text-anchor="start">Capability = 类型化输入 → 输出（单一语义动作）</text>
+<text x="936" y="437" font-size="13.3" font-weight="400" fill="#334155" text-anchor="start">解析绑定 → 本地 / 远端 Provider</text>
+<text x="936" y="460" font-size="13.3" font-weight="400" fill="#334155" text-anchor="start">契约摘要校验 · 结果 schema 校验</text>
+<text x="936" y="483" font-size="13.3" font-weight="400" fill="#334155" text-anchor="start">本地索引（按契约，不按 Provider 实例）</text>
+<text x="936" y="506" font-size="13.3" font-weight="400" fill="#334155" text-anchor="start">流 / 取消 / 超时 / 调用审计</text>
+<text x="936" y="548" font-size="12.5" font-weight="400" fill="#64748B" text-anchor="start">Built-in 原生能力 + 插件 Provider 都走同一路由</text>
+<text x="936" y="568" font-size="12.5" font-weight="400" fill="#64748B" text-anchor="start">未授权返回 PermissionRequired · 不静默替换绑定</text>
+<rect x="920" y="596" width="490" height="284" rx="12" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.5"/>
+<text x="936" y="624" font-size="17" font-weight="700" fill="#065F46" text-anchor="start">Providers / Packages · KXP v2</text>
+<text x="936" y="652" font-size="13.3" font-weight="400" fill="#334155" text-anchor="start">多语言 runtime adapters：.NET / Python / WASM …</text>
+<text x="936" y="676" font-size="13.3" font-weight="400" fill="#334155" text-anchor="start">KXP v2：manifest + 1..N Provider + schema + 资源</text>
+<text x="936" y="700" font-size="13.3" font-weight="400" fill="#334155" text-anchor="start">不可变 Release · 多版本并存 · 回滚 · 内容寻址</text>
+<text x="936" y="724" font-size="13.3" font-weight="400" fill="#334155" text-anchor="start">Ed25519 签名 · SHA-256 摘要 · 先校验后安装</text>
+<text x="936" y="748" font-size="13.3" font-weight="400" fill="#334155" text-anchor="start">安装 → 契约注册 → Capability Index 更新</text>
+<text x="936" y="798" font-size="12.5" font-weight="400" fill="#64748B" text-anchor="start">旧 KXP 不迁移 · 旧用户数据不迁移</text>
+<text x="936" y="830" font-size="12.5" font-weight="400" fill="#64748B" text-anchor="start">Built-In 原生能力：文件 / 屏幕 / 剪贴板 / 通知 /</text>
+<text x="936" y="850" font-size="12.5" font-weight="400" fill="#64748B" text-anchor="start">设备信息 …（同契约 · 同权限 · 同路由）</text>
+<rect x="1430" y="358" width="430" height="300" rx="12" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.5"/>
+<text x="1446" y="386" font-size="17" font-weight="700" fill="#065F46" text-anchor="start">融合文件系统 &amp; 数据</text>
+<text x="1446" y="416" font-size="13.1" font-weight="400" fill="#334155" text-anchor="start">kitx-fs://&lt;nodeId&gt;/mnt/... → 路径 VFS（虚拟根）</text>
+<text x="1446" y="440" font-size="13.1" font-weight="400" fill="#334155" text-anchor="start">kitx-tmpfs://&lt;owner&gt;/&lt;fileId&gt;@rev → ResourceRef</text>
+<text x="1446" y="464" font-size="13.1" font-weight="400" fill="#334155" text-anchor="start">  owner / storage 分离 · immutable · TTL · revision</text>
+<text x="1446" y="488" font-size="13.1" font-weight="400" fill="#334155" text-anchor="start">OS FS Driver → WinFsp / FUSE3 / macOS 等</text>
+<text x="1446" y="512" font-size="13.1" font-weight="400" fill="#334155" text-anchor="start">  OS 挂载点 = kitx-fs 的本地投影</text>
+<text x="1446" y="536" font-size="13.1" font-weight="400" fill="#334155" text-anchor="start">Node 数据目录：会话 / 记忆；跨设备只读</text>
+<text x="1446" y="560" font-size="13.1" font-weight="400" fill="#334155" text-anchor="start">会话锁：host Node 单写者；写入经 host</text>
+<text x="1446" y="584" font-size="13.1" font-weight="400" fill="#334155" text-anchor="start">  A 端可为 B 会话的前端（透传，不落盘）</text>
+<text x="1446" y="626" font-size="12.5" font-weight="400" fill="#64748B" text-anchor="start">kitx-fs 与 kitx-tmpfs 都受 Permission Engine 约束</text>
+<text x="1446" y="646" font-size="12.5" font-weight="400" fill="#64748B" text-anchor="start">URI 是地址，不是权限凭证</text>
+<rect x="1430" y="670" width="430" height="210" rx="12" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.5"/>
+<text x="1446" y="698" font-size="17" font-weight="700" fill="#065F46" text-anchor="start">本地模型 · AI Gateway（节点角色）</text>
+<text x="1446" y="728" font-size="13.1" font-weight="400" fill="#334155" text-anchor="start">设备上的本地模型通过 KitX Network</text>
+<text x="1446" y="752" font-size="13.1" font-weight="400" fill="#334155" text-anchor="start">暴露 AI Gateway（标准能力契约）</text>
+<text x="1446" y="776" font-size="13.1" font-weight="400" fill="#334155" text-anchor="start">ModelRequirement → 拓扑求解</text>
+<text x="1446" y="800" font-size="13.1" font-weight="400" fill="#334155" text-anchor="start">→ 本地模型所在设备的 AI Gateway</text>
+<text x="1446" y="824" font-size="13.1" font-weight="400" fill="#334155" text-anchor="start">ModelRef · 用量事件 → 账户服务记账</text>
+<text x="1446" y="848" font-size="13.1" font-weight="400" fill="#334155" text-anchor="start">（prompt 经 KitX Session 到该设备）</text>
+<rect x="40" y="918" width="1840" height="98" rx="16" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.8"/>
+<text x="62" y="946" font-size="17" font-weight="700" fill="#6D28D9" text-anchor="start">KitX Network · 数据面（Node ↔ Node）</text>
+<text x="62" y="974" font-size="13.3" font-weight="400" fill="#4C1D95" text-anchor="start">KitX Session：TLS 1.3 mTLS / Noise · X25519 ECDHE → HKDF → AEAD · 前向保密</text>
+<text x="62" y="998" font-size="13.3" font-weight="400" fill="#4C1D95" text-anchor="start">签名 UDP 发现 / mDNS（可选） · presence / rendezvous · WAN：NAT 穿透 / Relay（只转发，E2E 终止于 Node） · 账户服务不在数据路径</text>
+<text x="1858" y="946" font-size="15" font-weight="700" fill="#6D28D9" text-anchor="end">Node A ⇄ Node B</text>
+<rect x="40" y="1034" width="1840" height="176" rx="16" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.8"/>
+<text x="62" y="1062" font-size="17" font-weight="700" fill="#C2410C" text-anchor="start">控制面 · 云服务（官方实例 / 自部署实例）</text>
+<text x="1858" y="1062" font-size="12.5" font-weight="400" fill="#9A3412" text-anchor="end">公开市场仅官方 · 自部署内核：内部 / 私有（不得第三方公开运营） · 许可证待定</text>
+<rect x="62" y="1076" width="340" height="52" rx="10" fill="#FFFBEB" stroke="#FED7AA" stroke-width="1.4"/>
+<text x="74" y="1097" font-size="15" font-weight="700" fill="#9A3412" text-anchor="start">Account Service</text>
+<text x="74" y="1116" font-size="12.5" font-weight="400" fill="#475569" text-anchor="start">登录 · 账户 / 组织 · 设备证书 · 吊销</text>
+<rect x="412" y="1076" width="340" height="52" rx="10" fill="#FFFBEB" stroke="#FED7AA" stroke-width="1.4"/>
+<text x="424" y="1097" font-size="15" font-weight="700" fill="#9A3412" text-anchor="start">AI API Gateway</text>
+<text x="424" y="1116" font-size="12.5" font-weight="400" fill="#475569" text-anchor="start">模型目录 · 额度 / 计费 · 凭据 · 用量</text>
+<rect x="762" y="1076" width="340" height="52" rx="10" fill="#FFFBEB" stroke="#FED7AA" stroke-width="1.4"/>
+<text x="774" y="1097" font-size="15" font-weight="700" fill="#9A3412" text-anchor="start">Capability Registry</text>
+<text x="774" y="1116" font-size="12.5" font-weight="400" fill="#475569" text-anchor="start">标准契约 · schema · 一致性测试</text>
+<rect x="1112" y="1076" width="340" height="52" rx="10" fill="#FFFBEB" stroke="#FED7AA" stroke-width="1.4"/>
+<text x="1124" y="1097" font-size="15" font-weight="700" fill="#9A3412" text-anchor="start">Package Registry API</text>
+<text x="1124" y="1116" font-size="12.5" font-weight="400" fill="#475569" text-anchor="start">领域专用 API · 能力检索 · 兼容解析</text>
+<rect x="1462" y="1076" width="340" height="52" rx="10" fill="#FFFBEB" stroke="#FED7AA" stroke-width="1.4"/>
+<text x="1474" y="1097" font-size="15" font-weight="700" fill="#9A3412" text-anchor="start">Artifact Store / CDN</text>
+<text x="1474" y="1116" font-size="12.5" font-weight="400" fill="#475569" text-anchor="start">内容寻址 · 签名 · 镜像</text>
+<rect x="62" y="1138" width="340" height="52" rx="10" fill="#FFFBEB" stroke="#FED7AA" stroke-width="1.4"/>
+<text x="74" y="1159" font-size="15" font-weight="700" fill="#9A3412" text-anchor="start">Marketplace</text>
+<text x="74" y="1178" font-size="12.5" font-weight="400" fill="#475569" text-anchor="start">官方唯一公开入口 · 审核 · 认证 · 下架</text>
+<rect x="412" y="1138" width="340" height="52" rx="10" fill="#FFFBEB" stroke="#FED7AA" stroke-width="1.4"/>
+<text x="424" y="1159" font-size="15" font-weight="700" fill="#9A3412" text-anchor="start">Update Service</text>
+<text x="424" y="1178" font-size="12.5" font-weight="400" fill="#475569" text-anchor="start">渠道 · 灰度 / 回滚 · 发布公告</text>
+<rect x="762" y="1138" width="340" height="52" rx="10" fill="#FFFBEB" stroke="#FED7AA" stroke-width="1.4"/>
+<text x="774" y="1159" font-size="15" font-weight="700" fill="#9A3412" text-anchor="start">Presence / Rendezvous · Relay</text>
+<text x="774" y="1178" font-size="12.5" font-weight="400" fill="#475569" text-anchor="start">WAN 寻址 · NAT 穿透；中继只转发</text>
+<rect x="1112" y="1138" width="340" height="52" rx="10" fill="#FFFBEB" stroke="#FED7AA" stroke-width="1.4"/>
+<text x="1124" y="1159" font-size="15" font-weight="700" fill="#9A3412" text-anchor="start">Push Gateway</text>
+<text x="1124" y="1178" font-size="12.5" font-weight="400" fill="#475569" text-anchor="start">移动唤醒 · 事件通知</text>
+<rect x="1462" y="1138" width="340" height="52" rx="10" fill="#FFFBEB" stroke="#FED7AA" stroke-width="1.4"/>
+<text x="1474" y="1159" font-size="15" font-weight="700" fill="#9A3412" text-anchor="start">Conformance / Publisher</text>
+<text x="1474" y="1178" font-size="12.5" font-weight="400" fill="#475569" text-anchor="start">一致性认证 · 发布者密钥 · SDK / 开发者门户</text>
+<path d="M 1896 1034 L 1896 902" fill="none" stroke="#D97706" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#arrowOrange)"/>
+<text x="1908" y="968" font-size="11.5" fill="#B45309" text-anchor="middle" transform="rotate(-90 1908 968)">控制面 → Node：证书 · 契约 · 包 · 更新</text>
+<rect x="40" y="1226" width="1840" height="58" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="62" y="1252" font-size="14" font-weight="700" fill="#334155" text-anchor="start">横切基础 / KitX Standard（契约与格式）：</text>
+<text x="410" y="1252" font-size="14" font-weight="400" fill="#334155" text-anchor="start">Capability Contract · Workflow IR · KXP v2 · DeviceCertificate · Grant · ResourceRef · KitX Session Protocol</text>
+<text x="62" y="1274" font-size="12" font-weight="400" fill="#64748B" text-anchor="start">设计快照 2026-12-17 · 依据 pandecta 设计讨论 01–06（草案）· 所有跨边界调用须经 Node 的 Capability Router + Permission Engine</text>
+</svg>
