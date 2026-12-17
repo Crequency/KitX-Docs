@@ -6,6 +6,8 @@
 
 矢量原图：[kitx-macro-architecture.svg](kitx-macro-architecture.svg)
 
+> 图中保留讨论 01–06 的快照。后续 [07](../07-distributed-account.md) 在 Node 侧增加账户副本与可选的局域网协调角色，云端仍是信任根；[08](../08-kernel-execution-roadmap.md) 进一步划分 Node 内核、运行时模块和适配层。设备间能力调用无需经过本地账户协调者。
+
 ## 读法
 
 - **实线箭头**：调用 / 数据流。

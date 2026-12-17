@@ -163,4 +163,8 @@ KitX-Docs ── pandecta/（新文档根）
 - [KitX 设计讨论 04：客户端形态、插件包格式与基础设施](04-clients-packages-infrastructure.md)（2026-12-17 整理）
 - [KitX 设计讨论 05：产品定位、AI 角色、组织与生态治理](05-product-positioning-governance.md)（2026-12-17 整理）
 - [KitX 设计讨论 06：AI 原生运行时](06-ai-native-runtime.md)（2026-12-17 整理）
+- [KitX 设计讨论 07：分布式账户系统、本地自治与离线同步](07-distributed-account.md)（2026-12-17）
+- [KitX 设计讨论 08：Node 内核、统一执行模型与重启路线](08-kernel-execution-roadmap.md)（2026-12-17）
 - [KitX 宏观架构图（2026-12-17 设计快照）](architecture/kitx-macro-architecture.md)
+
+阅读提示：第 1–7 节是旧工程调研快照。目标设计从讨论 01 开始；宏观图覆盖 01–06，07–08 记录后续讨论。07 细化了 02 的离线策略与撤销边界，08 汇总跨子系统优化提案。文中的接口、算法和工程划分示例仍待 RFC / ADR 确认。
