@@ -168,3 +168,10 @@ KitX-Docs ── pandecta/（新文档根）
 - [KitX 宏观架构图（2026-12-17 设计快照）](architecture/kitx-macro-architecture.md)
 
 阅读提示：第 1–7 节是旧工程调研快照。目标设计从讨论 01 开始；宏观图覆盖 01–06，07–08 记录后续讨论。07 细化了 02 的离线策略与撤销边界，08 汇总跨子系统优化提案。文中的接口、算法和工程划分示例仍待 RFC / ADR 确认。
+
+## 9. 工程提案（待评估）
+
+- [KitX 工程提案与公约索引](engineering/README.md)
+- [RFC-0001：KitX Rust 核心开发与多模型协作工程公约](engineering/rfc-0001-rust-core-multimodel-conventions.md)（提案 · 待评估，2026-12-18）——贡献者提案的中文归纳整理版：Rust 核心的四条架构公约、安全与质量机械护栏、强弱模型三层协作与两阶段派单、性能自检、与当前实现的关系及渐进落地步骤。Henosis 是另一个仓库正在开发的自主编程语言，不是 Workflow Engine 的代号。
+
+以上为待评估提案，不代表已批准或已生效。
